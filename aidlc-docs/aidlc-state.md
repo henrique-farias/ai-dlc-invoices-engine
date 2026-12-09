@@ -4,7 +4,7 @@
 - **Project Type**: Greenfield
 - **Project Name**: Motor de faturas de cartão de crédito orientado a eventos
 - **Start Date**: 2026-12-09T13:32:39Z
-- **Current Stage**: INCEPTION - Workflow Planning concluído (aguardando aprovação do usuário)
+- **Current Stage**: INCEPTION - Application Design, artefatos gerados em `aidlc-docs/inception/application-design/`, aguardando aprovação
 - **Plano de execução**: `aidlc-docs/inception/plans/execution-plan.md`
 
 ## Workspace State
@@ -25,8 +25,8 @@
 - [ ] Reverse Engineering (N/A - greenfield)
 - [x] Requirements Analysis (aprovado em 2026-12-09)
 - [x] User Stories (aprovado em 2026-12-09)
-- [x] Workflow Planning (concluído, aguardando aprovação)
-- [ ] Application Design - EXECUTAR
+- [x] Workflow Planning (aprovado em 2026-12-09)
+- [ ] Application Design - EXECUTAR (plano aprovado e respostas Q1 a Q8 registradas em 2026-12-09. Artefatos gerados, aguardando aprovação)
 - [ ] Units Generation - EXECUTAR
 
 ### 🟢 CONSTRUCTION PHASE

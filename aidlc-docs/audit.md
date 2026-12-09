@@ -146,3 +146,44 @@ Corrija o cenário 12 do `requirements.md`. Vencimento dia 5 cai entre 26 e 29"
 **Context**: INCEPTION - Workflow Planning, gate de aprovação ainda aberto.
 
 ---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-09T16:50:00Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Input**: "Approved"
+**Status**: Approved
+**AI Response**: Plano de execução aprovado sem alterações. Iniciado o Application Design: criado `plans/application-design-plan.md` com 8 perguntas e o checklist de geração. Aguardando respostas.
+**Context**: INCEPTION - Workflow Planning concluído. Application Design, Steps 1 a 6.
+
+---
+
+## Application Design - Question 3 Clarification
+**Timestamp**: 2026-12-09T17:00:00Z
+**User Input**: "questão 3 do `plano de application design`: Elabore a diferença entre a opção 01 e 02"
+**AI Response**: Explicada a diferença entre A (`ApplyEventService` no `ledger`, transação única por evento) e B (consumidor da SQS orquestra, transação controlada no handler). Comparação por lugar da orquestração, transação, reuso, testabilidade, acoplamento e complexidade. A recomendação do plano (A) foi mantida.
+**Context**: INCEPTION - Application Design, esclarecimento durante a coleta de respostas.
+
+---
+
+## Application Design - Plan Approval
+**Timestamp**: 2026-12-09T17:10:00Z
+**User Input**: "Aprovado o application design plan"
+**Status**: Approved
+**AI Response**: Plano aprovado. Respostas lidas do plano: Q1 = A, Q2 = A, Q3 = A, Q4 = A, Q5 = A, Q6 = A, Q7 = A, Q8 = A. Análise de ambiguidade: nenhuma resposta vaga, contraditória ou combinada. Sem perguntas de acompanhamento. Iniciada a geração dos artefatos.
+**Context**: INCEPTION - Application Design, Steps 7 a 9 (coleta e análise de respostas).
+
+---
+
+## Application Design - Artifacts Generated
+**Timestamp**: 2026-12-09T17:40:00Z
+**AI Response**: Gerados em `aidlc-docs/inception/application-design/`: `components.md`, `component-methods.md`, `services.md`, `component-dependency.md` e `application-design.md`. Mermaid validado (IDs alfanuméricos, rótulos sem caracteres especiais), com alternativa em texto. 30 de 30 histórias mapeadas a componente e método. Decisões de desenho adicionais registradas na seção 4 de `application-design.md` (pasta `shared`, portas por módulo, `apps/simulator`, `apps/cli`, `packages/simulation`, data padrão do job, rota `pending-reversals`). Extensões: Security e Resiliency desabilitadas (ignoradas). PBT-01 permanece no Functional Design, PBT-09 atendida, demais N/A. Checkboxes do plano marcados.
+**Context**: INCEPTION - Application Design, Step 10.
+
+---
+
+## Application Design - Approval Prompt
+**Timestamp**: 2026-12-09T17:41:00Z
+**AI Prompt**: "Application Design Complete. REVIEW REQUIRED: examine os artefatos em `aidlc-docs/inception/application-design/`. WHAT'S NEXT: Request Changes, ou Approve & Continue para Units Generation."
+**Context**: INCEPTION - Application Design, gate de aprovação (Steps 11 e 12).
+
+---
