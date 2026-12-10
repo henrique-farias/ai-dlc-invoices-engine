@@ -49,6 +49,10 @@ A U1 não altera estas decisões.
 | `aws-cdk-lib`, `constructs`, `aws-cdk` (CLI), `esbuild` | dev | U1 (`infra`) | CDK, síntese e empacotamento local das Lambdas (sem Docker), e teste de carga do bundle (NFR Design, P3 e P4) |
 | `drizzle-orm`, `drizzle-kit`, `@aws-sdk/client-rds-data` | prod e dev | U1 (`packages/domain`) | Conexão e migrations |
 | `aws-xray-sdk-core` | prod | U1 (`packages/domain`) | Função única de criação de clientes do AWS SDK |
+| `aws-xray-sdk-core` | dev | U1 (`infra`) | Importado pelo fixture do teste de carga do bundle, para exercer o risco R1 (Code Generation da U1) |
+| `tsx` | dev | U1 (`infra`, `packages/domain`) | Executa o app do CDK (`cdk.json`) e o `db:migrate` em TypeScript (Code Generation da U1, premissa 8) |
+| `@aws-sdk/client-cloudformation` | dev | U1 (`packages/domain`) | O `db:migrate` lê as saídas do `DataStack`. Cliente criado pela fábrica em `shared/aws` (Code Generation da U1, premissa 8) |
+| `@types/node`, `@eslint/js`, `globals` | dev (raiz) | U1 | Tipos do Node 22 e configuração do ESLint |
 | `pino` | prod | U2 (`packages/domain/shared`) | Implementação do `Logger` |
 | `zod`, `date-fns`, `date-fns-tz` | prod | U2 e U3 | Validação, datas |
 | `pg`, `@testcontainers/postgresql` | dev | U3 | Testes de integração (executados em Build and Test) |

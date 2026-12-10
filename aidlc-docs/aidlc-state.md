@@ -4,13 +4,13 @@
 - **Project Type**: Greenfield
 - **Project Name**: Motor de faturas de cartão de crédito orientado a eventos
 - **Start Date**: 2026-12-09T13:32:39Z
-- **Current Stage**: INCEPTION - Application Design, artefatos gerados em `aidlc-docs/inception/application-design/`, aguardando aprovação
+- **Current Stage**: CONSTRUCTION - U1 `foundation`, Code Generation concluído (todos os passos do plano marcados), aguardando aprovação do usuário. Resumo: `aidlc-docs/construction/foundation/code/code-summary.md`
 - **Plano de execução**: `aidlc-docs/inception/plans/execution-plan.md`
 
 ## Workspace State
 - **Existing Code**: No
 - **Reverse Engineering Needed**: No
-- **Workspace Root**: \\wsl.localhost\Ubuntu-20.04\home\henrfarias\courses\12-2026-aws-ai-dlc
+- **Workspace Root**: \\wsl.localhost\Ubuntu\home\thomas\projects\ai-dlc-invoices-engine (no WSL: `~/projects/ai-dlc-invoices-engine`). Raiz anterior: \\wsl.localhost\Ubuntu-20.04\home\henrfarias\courses\12-2026-aws-ai-dlc
 - **Input Document**: Visao_AI-DLC_Motor_de_faturas_de_cartao_de_credito_projeto_1.md
 - **Technical Environment**: tech-env.md (raiz do workspace, localizado e lido em 2026-12-09)
 
@@ -26,24 +26,35 @@
 - [x] Requirements Analysis (aprovado em 2026-12-09)
 - [x] User Stories (aprovado em 2026-12-09)
 - [x] Workflow Planning (aprovado em 2026-12-09)
-- [ ] Application Design - EXECUTAR (plano aprovado e respostas Q1 a Q8 registradas em 2026-12-09. Artefatos gerados, aguardando aprovação)
-- [ ] Units Generation - EXECUTAR
+- [x] Application Design (artefatos em `inception/application-design/`. A aprovação não foi registrada no `audit.md`, ver registro de retomada de 2026-12-10)
+- [x] Units Generation (8 unidades em `inception/application-design/unit-of-work.md`. A aprovação não foi registrada no `audit.md`)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design - EXECUTAR (por unidade)
-- [ ] NFR Requirements - EXECUTAR (por unidade)
-- [ ] NFR Design - EXECUTAR (por unidade)
-- [ ] Infrastructure Design - EXECUTAR (por unidade)
-- [ ] Code Generation - EXECUTAR (por unidade)
+Unidades: U1 `foundation`, U2 `domain-base`, U3 `ledger-core`, U4 `ingestion`, U5 `closing`, U6 `query-api`, U7 `web`, U8 `simulation-seed`.
+
+#### U1 `foundation`
+- [ ] Functional Design - IGNORADO (sem regra de negócio)
+- [x] NFR Requirements (`construction/foundation/nfr-requirements/`)
+- [x] NFR Design (`construction/foundation/nfr-design/`)
+- [x] Infrastructure Design (`construction/foundation/infrastructure-design/`, `construction/shared-infrastructure.md`)
+- [ ] Code Generation - Parte 1 aprovada em 2026-12-10. Parte 2 concluída em 2026-12-10 (93 arquivos, gates locais passando). Aguardando aprovação
+
+#### U2 a U8
+- [ ] Functional Design, NFR Requirements, NFR Design, Infrastructure Design e Code Generation, por unidade, conforme `unit-of-work.md`
+
+#### Depois de todas as unidades
 - [ ] Build and Test - EXECUTAR
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
 
 ## Execution Plan Summary
-- **Etapas a executar**: Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, Infrastructure Design, Code Generation, Build and Test
-- **Etapas ignoradas**: Reverse Engineering (greenfield)
-- **Próxima etapa**: Application Design (após aprovação)
+- **Etapas a executar**: Functional Design, NFR Requirements, NFR Design, Infrastructure Design, Code Generation (por unidade), Build and Test
+- **Etapas ignoradas**: Reverse Engineering (greenfield), Functional Design da U1
+- **Próxima etapa**: concluir o Code Generation da U1 e pedir aprovação. Depois, U2 `domain-base`
+
+## Ambiente de execução (2026-12-10)
+- WSL Ubuntu: git 2.43, Docker 29.6, AWS CLI 2.42, nvm (padrão Node 24.19; o projeto usa Node 22.24 via `nvm use 22`), pnpm pelo corepack
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |

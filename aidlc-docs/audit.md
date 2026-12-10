@@ -187,3 +187,50 @@ Corrija o cenário 12 do `requirements.md`. Vencimento dia 5 cai entre 26 e 29"
 **Context**: INCEPTION - Application Design, gate de aprovação (Steps 11 e 12).
 
 ---
+
+## Session Resumption - Construction U1 foundation
+**Timestamp**: 2026-12-10T14:27:27Z
+**User Input**: "Continue a implementação do Construction"
+**AI Response**: Retomada da sessão. Situação encontrada: o `audit.md` termina no pedido de aprovação do Application Design e o `aidlc-state.md` ainda aponta para essa etapa, mas existem artefatos posteriores não versionados no git (Units Generation, `shared-infrastructure.md`, NFR Requirements, NFR Design e Infrastructure Design da U1 `foundation`, e o plano `foundation-code-generation-plan.md` com o Passo 0b, aprovação do plano, em aberto). O repositório está agora em `\\wsl.localhost\Ubuntu\home\thomas\projects\ai-dlc-invoices-engine`. Ambiente verificado: WSL Ubuntu com git 2.43, Docker 29.6, AWS CLI 2.42 e nvm com Node 24.19 (Node 22 e pnpm não instalados). As premissas 1, 2, 3 e 7 do plano de Code Generation estão desatualizadas. Geração não iniciada. Pedidas ao usuário a aprovação do plano com as premissas revisadas e a autorização para instalar Node 22 e pnpm.
+**Context**: CONSTRUCTION - U1 foundation, Code Generation Parte 1, Step 0b (gate de aprovação do plano).
+
+---
+
+## Code Generation - U1 foundation - Plan Approval
+**Timestamp**: 2026-12-10T14:31:15Z
+**User Input**: "Pode seguir e instalar o necessário"
+**Status**: Approved
+**AI Response**: Plano aprovado com as premissas revisadas (1, 2, 3, 7 e 15): código gerado na raiz do repositório no WSL, Node 22 e pnpm instalados e usados para verificação real, `pnpm-lock.yaml` gerado, repositório git existente usado sem commits automáticos. Node 22.24.0 já estava no nvm (o padrão do nvm segue no Node 24). pnpm ativado pelo corepack. A remoção dos arquivos `*Zone.Identifier` não foi autorizada de forma explícita e não será feita. Iniciada a Parte 2 (Geração).
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, Steps 7 a 9.
+
+---
+
+## Code Generation - U1 foundation - Generation Complete
+**Timestamp**: 2026-12-10T14:57:45Z
+**AI Response**: Passos 1 a 15 do plano concluídos e marcados. 93 arquivos criados na raiz do repositório (monorepo pnpm com Turborepo, esqueleto dos 9 pacotes, `shared/db`, `shared/aws`, `shared/observability`, ferramental de migrations, `infra` com `StageConfig`, `lambdaBundling`, `EngineFunction` e `DataStack`, `pr.yml`, `README.md`, `pnpm-lock.yaml`). Documentação em `aidlc-docs/construction/foundation/code/` (`code-summary.md`, `shared-summary.md`, `versions.md`). Atualizados `tech-stack-decisions.md`, LC-03 em `logical-components.md` e `aidlc-state.md`. Verificação local com Node 22.24.0 e pnpm 12.28.0: `pnpm run audit` (1 achado moderate em dependência de desenvolvimento do drizzle-kit), `typecheck`, `lint` (sem erros, 7 avisos do eslint-plugin-security), `format:check` e `test:coverage --force` passam (71 testes; cobertura de linhas 100% em `domain` e 98% em `infra`). Cache do Turborepo conferido. `cdk synth` pelo CLI falha como previsto por falta do `cdk.context.json` e de credenciais. A síntese sem o CLI, com a VPC fictícia, gera o `DataStack` esperado. Desvios do desenho registrados na seção 3 do `code-summary.md`. Política de idade mínima do pnpm 12: exceções automáticas removidas e intervalos do AWS SDK e do `@types/node` baixados. Nenhum commit feito. Arquivos `*Zone.Identifier` não foram tocados.
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, Steps 10 a 14.
+
+---
+
+## Code Generation - U1 foundation - Approval Prompt
+**Timestamp**: 2026-12-10T14:57:45Z
+**AI Prompt**: "Code Generation Complete - foundation. REVIEW REQUIRED: código na raiz do repositório e documentação em `aidlc-docs/construction/foundation/code/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (U2 `domain-base`)."
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, Step 15 (gate de aprovação).
+
+---
+
+## Code Generation - U1 foundation - User Question on AWS Credentials
+**Timestamp**: 2026-12-10T15:03:33Z
+**User Input**: "Como configurar as credenciais da conta AWS ?"
+**AI Response**: Verificado no WSL que o AWS CLI não tem nenhum perfil configurado (`~/.aws` só tem as pastas de cache `cli` e `sso`, sem `config` nem `credentials`). Explicada a configuração por IAM Identity Center (`aws configure sso`, `aws sso login`, `AWS_PROFILE`), a alternativa com chave de acesso de usuário IAM, a conferência com `aws sts get-caller-identity` e o uso com o CDK (`CDK_DEFAULT_ACCOUNT`, `cdk bootstrap`, síntese e commit do `cdk.context.json`). Nenhuma configuração alterada.
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, gate de aprovação ainda aberto.
+
+---
+
+## Code Generation - U1 foundation - Commits
+**Timestamp**: 2026-12-10T15:10:00Z
+**User Input**: "Organize e faça os commits"
+**AI Response**: Oito commits locais em `main`, sobre `cade969`, sem push: Units Generation; design de NFR e infraestrutura da U1 (com `tech-stack-decisions.md` e `logical-components.md` no estado anterior ao Code Generation); ferramental do monorepo e esqueleto dos pacotes; código compartilhado do domínio; app do CDK; workflow de pull request; README; registros do Code Generation da U1 (plano, resumos, edições de design, estado e este log). Os 71 arquivos `*Zone.Identifier` ficaram fora dos commits e continuam não rastreados.
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, gate de aprovação ainda aberto.
+
+---

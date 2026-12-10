@@ -12,7 +12,7 @@ Os caminhos são o destino no repositório. A U1 cria os itens marcados "U1". Os
 |---|---|---|---|---|---|
 | LC-01 | `EngineFunction` | `infra/lib/constructs/engine-function.ts` | Construct de Lambda: `nodejs22.x`, `arm64`, ESM, rastreamento ativo, grupo de logs de 7 dias, uma role por função, `NODE_OPTIONS=--enable-source-maps` | P3 | U1 |
 | LC-02 | `lambdaBundling` | `infra/lib/bundling.ts` | Opções do esbuild em um só lugar (banner `createRequire`, `externalModules: []`, alvo `node22`, mapas de origem). Usadas pelo construct e pelo teste de carga | P3, P4 | U1 |
-| LC-03 | Teste de carga do bundle | `infra/test/bundle-load.test.ts` e `infra/lib/lambda-entries.ts` | Empacota cada entrada registrada com o esbuild e a carrega com `node` | P4 | U1 (teste e registro). Cada unidade registra a sua entrada |
+| LC-03 | Teste de carga do bundle | `infra/lib/bundle-load.test.ts` e `infra/lib/lambda-entries.ts` (o teste fica ao lado do código, NFR-FND-14; ajuste do Code Generation da U1) | Empacota cada entrada registrada com o esbuild e a carrega com `node` | P4 | U1 (teste e registro). Cada unidade registra a sua entrada |
 | LC-04 | `StageConfig` | `infra/lib/stage.ts` | Lê `stage` (`dev` ou `prod`) do contexto do CDK, valida e fornece o prefixo dos nomes de recursos | NFR-FND-01, 03 | U1 |
 | LC-05 | `DataStack` | `infra/lib/stacks/data-stack.ts` | Aurora Serverless v2, segredo e tópico SNS `alerts`. Sem KMS próprio. Saídas: ARN do cluster, ARN do segredo, nome do banco e ARN do tópico. Detalhes em `infrastructure-design/infrastructure-design.md` | P1, P5 | U1 |
 
