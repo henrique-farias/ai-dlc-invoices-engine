@@ -1,0 +1,66 @@
+# Gates de qualidade de cada pull request (LC-14, NFR-FND-15 a NFR-FND-18). Sem deploy.
+name: pr
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CDK_DEFAULT_ACCOUNT: ${{ vars.CDK_DEFAULT_ACCOUNT }}
+      AWS_XRAY_CONTEXT_MISSING: IGNORE_ERROR
+      TURBO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+
+      # Versão do pnpm lida do campo `packageManager` do package.json.
+      - uses: pnpm/action-setup@v6
+
+      # Versão do Node lida do .nvmrc. Cache do armazenamento do pnpm.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Cache do Turborepo
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: pnpm audit (falha em high e critical)
+        run: pnpm run audit
+
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm run format:check
+
+      # --force: sementes novas nos testes de propriedade a cada execução (padrão P8).
+      - name: Testes com cobertura
+        run: pnpm exec turbo run test:coverage --force
+
+      - name: cdk synth (dev e prod)
+        run: |
+          if [ -z "$CDK_DEFAULT_ACCOUNT" ]; then
+            echo "::error::Defina a variável de repositório CDK_DEFAULT_ACCOUNT."
+            exit 1
+          fi
+          if [ ! -f infra/cdk.context.json ]; then
+            echo "::error::infra/cdk.context.json não existe. Rode 'cdk synth' com credenciais AWS e versione o arquivo (ver README)."
+            exit 1
+          fi
+          pnpm run synth
