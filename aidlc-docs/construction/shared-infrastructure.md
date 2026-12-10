@@ -17,6 +17,8 @@ Detalhes e decisões: `construction/foundation/infrastructure-design/infrastruct
 | `StageConfig` (`dev` ou `prod`) | U1 (`infra/lib/stage.ts`) | Todas as unidades com stack | Lê o `stage` do contexto e fornece os nomes |
 | Fábricas de cliente AWS com X-Ray | U1 (`shared/aws`) | Todas as unidades que chamam serviços AWS | Nenhuma unidade cria cliente do SDK diretamente |
 | Migrations (`packages/domain/drizzle/`) | U1 (estrutura) | U2, U3 (e U5, se precisar) | Cada unidade acrescenta as migrations das suas tabelas |
+| Tabelas `customers` e `cards` | U2 (migration) | U3, U6, U8 | Lidas e gravadas só pelo código do módulo `customers` |
+| Parâmetro SSM `/card-invoice-engine/<stage>/closing-offset-days` | Contrato: U2 (`infra/lib/parameters.ts`). Recurso: U4 (`IngestionStack`) | U4, U5, U6 | O `IngestionStack` expõe o parâmetro por propriedade. Cada stack lê com `valueForStringParameter` e entrega `CLOSING_OFFSET_DAYS` às suas Lambdas. Trocar o valor: `put-parameter` e reimplantar os três stacks com `--force` (`domain-base/infrastructure-design/infrastructure-design.md`, seção 3.3) |
 
 ## 2. Chaves de criptografia
 
@@ -49,6 +51,7 @@ Não há chave KMS própria (Q4 = C). Os serviços usam as chaves gerenciadas pe
 ```
 Data (U1)  <-  Ingestion (U4)  <-  QueryApi (U6)  <-  Web (U7)
 Data (U1)  <-  Closing (U5)
+Ingestion (U4)  <-  Closing (U5)      (parâmetro closing-offset-days)
 Data (U1)  <-  QueryApi (U6)
 Ingestion (U4)  <-  Simulator (U8)
 ```
@@ -59,4 +62,4 @@ Os stacks do mesmo app CDK recebem os recursos por propriedades. Um stack só us
 
 Implantação: Data, Ingestion, QueryApi, Closing, Web, Simulator. Cada stack seguinte depois do seu predecessor. Depois do `DataStack` e a cada unidade que cria tabelas, roda o `pnpm db:migrate --stage <stage>`.
 
-Remoção: no sentido inverso. O `DataStack` é o último, e a remoção apaga o banco sem snapshot final no `dev`.
+Remoção: no sentido inverso. O `DataStack` é o último, e a remoção apaga o banco sem snapshot final no `dev`. Remover o `IngestionStack` apaga o parâmetro `closing-offset-days`, e a reimplantação volta ao valor 7. Anote o valor antes, se ele tiver sido trocado.
