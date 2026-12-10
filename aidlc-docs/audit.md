@@ -380,3 +380,44 @@ Follow-up 2: É o mesmo cliente"
 **AI Response**: Nove commits locais em `main`, sobre `82f68ab`, sem push: Functional Design da U2; NFR Requirements, NFR Design e Infrastructure Design da U2 (com `shared-infrastructure.md`); dependências e ferramental de teste (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json`, configurações do Vitest, `README.md`); `shared` (valores, erros, cursor, relógio, ids, `Logger`, geradores); `customers` (domínio, persistência, esquema, migration, dublês, contrato e integração); `cycles` (com a API pública do pacote); regras de fronteira do ESLint com o teste; contrato do parâmetro no `infra` e fixture do bundle; registros do Code Generation (plano, resumos, estado e este log). O pedido não é tratado como aprovação do Code Generation da U2, que segue aguardando. Os arquivos `*Zone.Identifier` ficaram fora dos commits.
 **Context**: CONSTRUCTION - U2 domain-base, Code Generation, gate de aprovação ainda aberto.
 ---
+
+## Code Generation - U2 domain-base - Approval
+**Timestamp**: 2026-12-10T18:06:35Z
+**User Input**: "Continue a implementação do Construction U3"
+**Status**: Approved
+**AI Response**: Pedido tratado como aprovação do Code Generation da U2 (mesmo critério usado na aprovação da U1, "Continue a implementação do Construction"). U2 marcada como concluída em `aidlc-state.md`. Iniciado o Functional Design da U3 `ledger-core`.
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation, Step 16 (aprovação registrada).
+
+---
+
+## Functional Design - U3 ledger-core - Plan Created
+**Timestamp**: 2026-12-10T18:06:35Z
+**AI Response**: Lidos `unit-of-work.md`, `unit-of-work-story-map.md`, `unit-of-work-dependency.md`, `component-methods.md`, `services.md`, `requirements.md`, `stories.md`, `test-scenarios.md`, `tech-env.md` e os artefatos de Functional Design e Code Generation da U2. Criado `construction/plans/ledger-core-functional-design-plan.md` com contexto, 8 premissas, checklist de 9 passos, 20 perguntas (formato e validação do evento, ligação entre eventos da compra, estornos e IA-03, status e IA-04, NP-01, IA-07, NP-02, deslocamento de parcelas, `CycleRule`, IA-05, ordem das consultas e campos dos pendentes) e a lista inicial de propriedades (PBT-01).
+**AI Prompt**: "Plano do Functional Design da U3 pronto em `aidlc-docs/construction/plans/ledger-core-functional-design-plan.md`. Preencha as 20 respostas e avise quando terminar."
+**Context**: CONSTRUCTION - U3 ledger-core, Functional Design, Steps 1 a 4 (aguardando respostas).
+
+---
+
+## Functional Design - U3 ledger-core - Answers Received
+**Timestamp**: 2026-12-10T18:35:49Z
+**User Input**: "Perguntas respondias"
+**AI Response**: Respostas lidas no plano: Q1 = A, Q2 = A, Q3 = A, Q4 = A, Q5 = A, Q6 = C, Q7 = D ("Se o evento retornar issuerAmount igual à 0, o estorno é total, se o issuerAmount for igual ao valor original da compra, então resposta A: Registrar como processado, sem lançamento (resultado `ignored`)."), Q8 = A, Q9 = A, Q10 = B, Q11 = B, Q12 = B, Q13 = B, Q14 = A, Q15 = C, Q16 = A, Q17 = A, Q18 = A, Q19 = B, Q20 = B. Ambiguidades encontradas: Q7 trata `issuerAmount` de `reversed` como valor restante, em conflito com Q6 = C (incremento); Q10 = B com estornos pode descontar duas vezes; `canceled` em compra negativa (Q8 = A) sem regra; valor do `voided` pendente (Q6 = C); nome da rota de pendentes depois de Q12 = B. Criado `construction/plans/ledger-core-functional-design-clarification-questions.md` com os Follow-ups 1 a 5.
+**AI Prompt**: "Algumas respostas ficaram em conflito. Responda os Follow-ups 1 a 5 em `aidlc-docs/construction/plans/ledger-core-functional-design-clarification-questions.md`."
+**Context**: CONSTRUCTION - U3 ledger-core, Functional Design, Step 5 (esclarecimentos).
+
+---
+
+## Functional Design - U3 ledger-core - Follow-ups Answered
+**Timestamp**: 2026-12-10T18:47:00Z
+**User Input**: "Respondi as perguntas de follow up"
+**AI Response**: Follow-ups 1 a 5 = A, sem ambiguidade nova. F1 = A: `reversed` carrega o valor restante da compra (Q7 prevalece sobre Q6 para `reversed`; `voided` estorna tudo o que resta). F2 = A: `canceled` tira da soma débitos e créditos da compra, estorno depois de `canceled` é `ignored`. F3 = A: `canceled` em crédito do lojista age como em compra comum. F4 = A: `voided` pendente mostra o `issuerAmount` só como informação. F5 = A: rota e visão de pendentes passam a `pending-events` e `PendingEventView`. Gerados `construction/ledger-core/functional-design/domain-entities.md`, `business-rules.md` e `business-logic-model.md`. Registradas premissas U3-A a U3-G (entre elas: compra de valor 0 aceita, status de lançamento em fatura fechada, limite da comutatividade entre estornos da mesma compra).
+**Context**: CONSTRUCTION - U3 ledger-core, Functional Design, Steps 5 a 7.
+
+---
+
+## Functional Design - U3 ledger-core - Approval Prompt
+**Timestamp**: 2026-12-10T18:47:00Z
+**AI Prompt**: "Functional Design Complete - ledger-core. REVIEW REQUIRED: artefatos em `aidlc-docs/construction/ledger-core/functional-design/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (NFR Requirements da U3)."
+**Context**: CONSTRUCTION - U3 ledger-core, Functional Design, Step 8 (gate de aprovação).
+
+---

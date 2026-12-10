@@ -4,7 +4,7 @@
 - **Project Type**: Greenfield
 - **Project Name**: Motor de faturas de cartão de crédito orientado a eventos
 - **Start Date**: 2026-12-09T13:32:39Z
-- **Current Stage**: CONSTRUCTION - U2 `domain-base`, Code Generation concluído, aguardando aprovação. Resumo: `aidlc-docs/construction/domain-base/code/code-summary.md`
+- **Current Stage**: CONSTRUCTION - U3 `ledger-core`, Functional Design concluído, aguardando aprovação: `aidlc-docs/construction/ledger-core/functional-design/`
 - **Plano de execução**: `aidlc-docs/inception/plans/execution-plan.md`
 
 ## Workspace State
@@ -44,9 +44,16 @@ Unidades: U1 `foundation`, U2 `domain-base`, U3 `ledger-core`, U4 `ingestion`, U
 - [x] NFR Requirements - artefatos em `construction/domain-base/nfr-requirements/` (Q1 a Q6 = A). Aprovado em 2026-12-10T16:11:37Z
 - [x] NFR Design - artefatos em `construction/domain-base/nfr-design/` (Q1 a Q3 = A). Aprovado em 2026-12-10T17:23:16Z
 - [x] Infrastructure Design - artefatos em `construction/domain-base/infrastructure-design/` (Q1 = C). Aprovado em 2026-12-10T17:28:36Z
-- [ ] Code Generation - Parte 1 aprovada em 2026-12-10. Parte 2 concluída em 2026-12-10T17:57:49Z (19 de 19 passos, 73 arquivos criados e 17 alterados, todos os gates locais e `pnpm test:integration` passando). Aguardando aprovação. Resumo: `construction/domain-base/code/code-summary.md`
+- [x] Code Generation - Parte 1 aprovada em 2026-12-10. Parte 2 concluída em 2026-12-10T17:57:49Z (19 de 19 passos, 73 arquivos criados e 17 alterados, todos os gates locais e `pnpm test:integration` passando). Aprovado em 2026-12-10T18:06:35Z ("Continue a implementação do Construction U3"). Resumo: `construction/domain-base/code/code-summary.md`
 
-#### U3 a U8
+#### U3 `ledger-core`
+- [ ] Functional Design - artefatos em `construction/ledger-core/functional-design/` (Q1 a Q20 e Follow-ups 1 a 5 respondidos). Concluído em 2026-12-10T18:47:00Z, aguardando aprovação
+- [ ] NFR Requirements
+- [ ] NFR Design
+- [ ] Infrastructure Design
+- [ ] Code Generation
+
+#### U4 a U8
 - [ ] Functional Design, NFR Requirements, NFR Design, Infrastructure Design e Code Generation, por unidade, conforme `unit-of-work.md`
 
 #### Depois de todas as unidades
@@ -58,7 +65,7 @@ Unidades: U1 `foundation`, U2 `domain-base`, U3 `ledger-core`, U4 `ingestion`, U
 ## Execution Plan Summary
 - **Etapas a executar**: Functional Design, NFR Requirements, NFR Design, Infrastructure Design, Code Generation (por unidade), Build and Test
 - **Etapas ignoradas**: Reverse Engineering (greenfield), Functional Design da U1
-- **Próxima etapa**: aprovação do Code Generation da U2, depois U3 `ledger-core`
+- **Próxima etapa**: aprovação do Functional Design da U3, depois NFR Requirements da U3
 
 ## Ambiente de execução (2026-12-10)
 - WSL Ubuntu: git 2.43, Docker 29.6, AWS CLI 2.42, nvm (padrão Node 24.19; o projeto usa Node 22.24 via `nvm use 22`), pnpm pelo corepack
