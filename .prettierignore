@@ -1,0 +1,16 @@
+node_modules
+.turbo
+coverage
+cdk.out
+dist
+pnpm-lock.yaml
+cdk.context.json
+aidlc-docs
+.kiro
+aws-aidlc-rule-details
+steering
+skills
+tech-env.md
+Visao_AI-DLC_*.md
+packages/domain/drizzle/meta
+*Zone.Identifier*

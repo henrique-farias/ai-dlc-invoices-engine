@@ -1,0 +1,55 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "eslint.config.js",
+    ".prettierrc",
+    ".prettierignore",
+    "vitest.shared.ts",
+    "vitest.setup.ts",
+    "vitest.fast-check.ts"
+  ],
+  "tasks": {
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "lint": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "format:check": {
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^typecheck"],
+      "env": ["FC_SEED", "AWS_XRAY_CONTEXT_MISSING"],
+      "outputs": []
+    },
+    "test:coverage": {
+      "dependsOn": ["^typecheck"],
+      "env": ["FC_SEED", "AWS_XRAY_CONTEXT_MISSING"],
+      "outputs": ["coverage/**"]
+    },
+    "synth": {
+      "cache": false,
+      "env": ["CDK_DEFAULT_ACCOUNT"],
+      "passThroughEnv": ["AWS_*", "CDK_*", "HOME"]
+    },
+    "//#typecheck:root": {
+      "inputs": ["*.ts", "tsconfig.json", "tsconfig.base.json"],
+      "outputs": []
+    },
+    "//#lint:root": {
+      "inputs": ["*.ts", "*.js", "tsconfig.json"],
+      "outputs": []
+    },
+    "//#format:check:root": {
+      "inputs": ["*.ts", "*.js", "*.json", "*.yaml", "*.yml", "*.md", ".github/**"],
+      "outputs": []
+    },
+    "//#deps:audit": {
+      "cache": false
+    }
+  }
+}
