@@ -19,6 +19,13 @@ const fixture: LambdaEntry = {
   entry: repoPath('infra/lib/fixtures/hello-handler.ts'),
 };
 
+/** Carrega o `@engine/domain` e grava uma linha com o `Logger` (pino) no carregamento (U2). */
+const loggerFixture: LambdaEntry = {
+  id: 'bundle-load-logger-fixture',
+  unit: 'domain-base',
+  entry: repoPath('infra/lib/fixtures/logger-handler.ts'),
+};
+
 const outDir = mkdtempSync(join(tmpdir(), 'engine-bundle-'));
 
 afterAll(() => {
@@ -33,7 +40,7 @@ if (typeof mod.handler !== 'function') {
 }
 `;
 
-describe.each([fixture, ...lambdaEntries])('bundle of $id', (entry) => {
+describe.each([fixture, loggerFixture, ...lambdaEntries])('bundle of $id', (entry) => {
   it('loads with node and exports handler', async () => {
     const outfile = join(outDir, entry.id, 'index.mjs');
     await build({
