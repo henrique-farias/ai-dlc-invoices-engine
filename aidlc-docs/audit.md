@@ -234,3 +234,149 @@ Corrija o cenário 12 do `requirements.md`. Vencimento dia 5 cai entre 26 e 29"
 **Context**: CONSTRUCTION - U1 foundation, Code Generation, gate de aprovação ainda aberto.
 
 ---
+
+## Code Generation - U1 foundation - User Question on Blockers
+**Timestamp**: 2026-12-10T15:15:00Z
+**User Input**: "Existe mais alguma pendencia que impede de seguir para a proxima etapa ?"
+**AI Response**: Único bloqueio para a U2: a aprovação explícita do Code Generation da U1. Lacuna de processo apontada: as aprovações de Application Design, Units Generation e das etapas de NFR e Infrastructure Design da U1 não constam no `audit.md`; pedida confirmação ao usuário. Pendências não bloqueantes para a U2 listadas (cdk.context.json e síntese com credenciais, variável `CDK_DEFAULT_ACCOUNT` no GitHub, push e primeira execução do CI, deploy do `DataStack`, arquivos `*Zone.Identifier`).
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, gate de aprovação ainda aberto.
+
+---
+## Code Generation - U1 foundation - Approval
+**Timestamp**: 2026-12-10T15:39:31Z
+**User Input**: "Continue a implementação do Construction"
+**Status**: Approved
+**AI Response**: Pedido interpretado como "Continue to Next Stage" no gate de aprovação do Code Generation da U1, que estava aberto. U1 `foundation` marcada como concluída no `aidlc-state.md`. As aprovações de Application Design, Units Generation e das etapas de NFR e Infrastructure Design da U1 continuam sem registro explícito no `audit.md` (lacuna apontada em 2026-12-10T15:15:00Z, sem resposta do usuário).
+**Context**: CONSTRUCTION - U1 foundation, Code Generation, Step 15 (aprovação).
+---
+## Functional Design - U2 domain-base - Plan Created
+**Timestamp**: 2026-12-10T15:39:31Z
+**AI Response**: Iniciado o Functional Design da U2 `domain-base`. Lidos `unit-of-work.md`, `unit-of-work-story-map.md`, `unit-of-work-dependency.md`, `component-methods.md`, `requirements.md`, US-4.2 em `stories.md`, S29 a S32 em `test-scenarios.md`, `seed-spec.md` e `shared-summary.md` da U1. Criado `construction/plans/domain-base-functional-design-plan.md` com 5 premissas, checklist de 9 passos (1 e 2 marcados), 11 perguntas (intervalo e mudança de `closingOffsetDays`, instante sem fuso, valores de `CycleRule`, idempotência e validação do cadastro, troca de vencimento, ordem da lista de clientes, cursor, `Logger` sem dados pessoais, representação de `Cents` e `IsoDate`) e a lista inicial de propriedades testáveis (PBT-01). Aguardando respostas.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Steps 1 a 4.
+---
+## Functional Design - U2 domain-base - Answers Received
+**Timestamp**: 2026-12-10T15:52:00Z
+**User Input**: "Respondi as 11 perguntas, pode continuar"
+**AI Response**: Respostas lidas do plano: Q1 = A, Q2 = A, Q3 = B, Q4 = A, Q5 = C, Q6 = A, Q7 = A, Q8 = C, Q9 = A, Q10 = B, Q11 = B. Análise de ambiguidade: sem respostas vagas ou contraditórias. A Q5 = C (nome único como chave natural) deixa sem regra o cadastro com nome existente e dados diferentes, e a forma de comparar nomes. Criado `construction/plans/domain-base-functional-design-clarification-questions.md` com 2 perguntas de acompanhamento. Geração dos artefatos não iniciada.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Step 5 (coleta e análise das respostas).
+---
+## Functional Design - U2 domain-base - Follow-up Answers (round 1)
+**Timestamp**: 2026-12-10T16:00:00Z
+**User Input**: "Follow-up 1: Fazer um upsert para o vencimento e a lista de cartões
+
+Follow-up 2: É o mesmo cliente"
+**AI Response**: Respostas gravadas no arquivo de esclarecimentos: Follow-up 1 = D (upsert do vencimento e da lista de cartões), Follow-up 2 = B (comparação sem diferenciar maiúsculas e com espaços internos reduzidos). Conflito detectado: o upsert do vencimento contradiz a Q7 = A (vencimento fixo). Ambiguidade: upsert da lista de cartões como acréscimo ou como substituição. Criada a Rodada 2 no mesmo arquivo, com Follow-up 3 e Follow-up 4. Geração dos artefatos não iniciada.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Step 5 (análise das respostas de acompanhamento).
+---
+## Functional Design - U2 domain-base - Follow-up Answers (round 2)
+**Timestamp**: 2026-12-10T16:04:00Z
+**User Input**: "Respondi os follow ups 3 e 4"
+**AI Response**: Respostas lidas: Follow-up 3 = B (troca do vencimento só se o cliente não tem fatura, com porta `CustomerInvoicesPort` implementada pelo `invoices` na U3), Follow-up 4 = B (cartões acrescentados, nenhum retirado). Sem novas ambiguidades nem contradições.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Step 5 concluído.
+---
+## Functional Design - U2 domain-base - Artifacts Generated
+**Timestamp**: 2026-12-10T16:04:00Z
+**AI Response**: Gerados em `aidlc-docs/construction/domain-base/functional-design/`: `domain-entities.md` (tipos de `shared`, `customers` e `cycles`, tabelas `customers` e `cards`, 9 ajustes em relação a `component-methods.md`), `business-rules.md` (SH-01 a SH-12, CU-01 a CU-15, CY-01 a CY-10, pontos para a U3, U6 e NFR, rastreabilidade de US-4.2 e S29 a S32) e `business-logic-model.md` (algoritmos e 18 propriedades testáveis P-01 a P-18). Sem `frontend-components.md` (a unidade não tem tela). Exemplos de datas conferidos com Node 22, e a janela de 3 meses de `resolveCycle` conferida para todos os dias de 2020 a 2035, todo `dueDay` e todo deslocamento de 1 a 20. Mermaid validado (IDs alfanuméricos, rótulos entre aspas sem acentos), com texto alternativo. Extensões: Security e Resiliency desabilitadas. PBT-01 atendida. Checklist do plano marcado.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Steps 6 e 7.
+---
+## Functional Design - U2 domain-base - Approval Prompt
+**Timestamp**: 2026-12-10T16:04:00Z
+**AI Prompt**: "Functional Design Complete - domain-base. REVIEW REQUIRED: artefatos em `aidlc-docs/construction/domain-base/functional-design/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (NFR Requirements da U2)."
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design, Step 8 (gate de aprovação).
+---
+## Functional Design - U2 domain-base - Approval
+**Timestamp**: 2026-12-10T16:05:35Z
+**User Input**: "Pode continuar"
+**Status**: Approved
+**AI Response**: Functional Design da U2 aprovado ("Continue to Next Stage"). Iniciado o NFR Requirements da U2: lidos o Functional Design, `tech-stack-decisions.md` e `versions.md` da U1 e `nfr-requirements.md` das regras. Versões consultadas no npm: `date-fns` 4.4.0, `date-fns-tz` 3.2.0, `@date-fns/tz` 1.5.0, `uuid` 14.0.3, `pino` 10.4.0, `zod` 4.6.7. Criado `construction/plans/domain-base-nfr-requirements-plan.md` com 6 perguntas (implementação do `Logger` diante da decisão 5 da U1, geração do UUID v7, origem do `closingOffsetDays`, biblioteca de fuso, meta de cobertura, validação do cadastro). Correção: três registros anteriores tinham o horário 16:20:00Z, posterior ao relógio real, e foram ajustados para 16:04:00Z.
+**Context**: CONSTRUCTION - U2 domain-base, Functional Design Step 9 e NFR Requirements Steps 1 a 4.
+---
+## NFR Requirements - U2 domain-base - Answers Not Found
+**Timestamp**: 2026-12-10T16:08:56Z
+**User Input**: "Respondida as perguntas"
+**AI Response**: Os 6 `[Answer]:` de `construction/plans/domain-base-nfr-requirements-plan.md` estão vazios no disco. O arquivo não muda desde a criação (16:06:08Z), e não existe outra cópia do plano no repositório. Provável edição não salva no editor. Pedido ao usuário para salvar o arquivo ou mandar as respostas pelo chat. Geração não iniciada.
+**Context**: CONSTRUCTION - U2 domain-base, NFR Requirements, Step 5.
+---
+## NFR Requirements - U2 domain-base - Answers Received
+**Timestamp**: 2026-12-10T16:09:33Z
+**User Input**: "Respondida as perguntas"
+**AI Response**: Arquivo salvo às 16:09:24Z. Respostas lidas: Q1 = A (`pino` por baixo da lista de permissão, `redact` como segunda barreira), Q2 = A (pacote `uuid`), Q3 = A (SSM resolvido na implantação, variável `CLOSING_OFFSET_DAYS`), Q4 = A (`date-fns` 4 com `date-fns-tz` 3), Q5 = A (100% de linhas e ramos em `cycles`, 80% no restante), Q6 = A (Zod no `customers`, erro convertido em `RangeError`). Sem ambiguidades nem contradições.
+**Context**: CONSTRUCTION - U2 domain-base, NFR Requirements, Step 5.
+---
+## NFR Requirements - U2 domain-base - Artifacts Generated
+**Timestamp**: 2026-12-10T16:11:24Z
+**AI Response**: Gerados em `aidlc-docs/construction/domain-base/nfr-requirements/`: `nfr-requirements.md` (NFR-DMB-01 a NFR-DMB-20, com critério de verificação e etapa) e `tech-stack-decisions.md` (6 decisões, dependências `date-fns`, `date-fns-tz`, `uuid`, `pino` e `zod`, impacto em U4, U5, U6 e U8, PBT-09). Checklist do plano marcado. A mensagem de conclusão foi interrompida pelo usuário antes de ser apresentada.
+**Context**: CONSTRUCTION - U2 domain-base, NFR Requirements, Steps 6 e 7.
+---
+## NFR Requirements - U2 domain-base - Approval
+**Timestamp**: 2026-12-10T16:11:37Z
+**User Input**: "Aprovado"
+**Status**: Approved
+**AI Response**: NFR Requirements da U2 aprovado. Iniciado o NFR Design da U2: lidas as regras de `nfr-design.md` e os padrões P1 a P7 da U1. Criado `construction/plans/domain-base-nfr-design-plan.md` com avaliação das cinco categorias e 3 perguntas (contexto automático nas linhas de log, execução dos testes de integração no CI, local das implementações em memória das portas).
+**Context**: CONSTRUCTION - U2 domain-base, NFR Requirements Step 9 e NFR Design Steps 1 a 4.
+---
+## NFR Design - U2 domain-base - Answers Received and Artifacts Generated
+**Timestamp**: 2026-12-10T16:16:31Z
+**User Input**: "Respondidas"
+**AI Response**: Respostas lidas: Q1 = A (`Logger` filho por invocação com `requestId` e `traceId`), Q2 = A (`pnpm test:integration` fora do `pnpm test` e do workflow de pull request), Q3 = A (dublês exportados por `@engine/domain/testing`). Sem ambiguidades. Gerados em `aidlc-docs/construction/domain-base/nfr-design/`: `nfr-design-patterns.md` (P9 a P16) e `logical-components.md` (LC-09 e LC-16 a LC-29). Ajustes em documentos aprovados, registrados no P9: a chave `event` do log virou `eventName` (conflito com o `redact` do P6 da U1), `cardId` saiu da lista de permissão, lista final de `LOG_ALLOWED_KEYS` fixada; `business-rules.md` (SH-08) e `business-logic-model.md` (3.2) atualizados com referência ao P9. `pg`, `@types/pg` e `@testcontainers/postgresql` passam a ser instalados na U2 (antes previstos na U3). Checklist do plano marcado.
+**Context**: CONSTRUCTION - U2 domain-base, NFR Design, Steps 5 a 7.
+---
+## NFR Design - U2 domain-base - Approval Prompt
+**Timestamp**: 2026-12-10T16:16:31Z
+**AI Prompt**: "NFR Design Complete - domain-base. REVIEW REQUIRED: artefatos em `aidlc-docs/construction/domain-base/nfr-design/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (Infrastructure Design da U2)."
+**Context**: CONSTRUCTION - U2 domain-base, NFR Design, Step 8 (gate de aprovação).
+---
+## NFR Design - U2 domain-base - Approval
+**Timestamp**: 2026-12-10T17:23:16Z
+**User Input**: "Aprovado"
+**Status**: Approved
+**AI Response**: NFR Design da U2 aprovado. Iniciado o Infrastructure Design da U2: lidos `infrastructure-design.md` das regras, `shared-infrastructure.md` e o Infrastructure Design da U1 (que deixava o parâmetro de deslocamento para U4 e U5). Avaliadas as sete categorias: só armazenamento (tabelas no Aurora da U1) e infraestrutura compartilhada (parâmetro do SSM) se aplicam. Criado `construction/plans/domain-base-infrastructure-design-plan.md` com 4 decisões adotadas (nome, tipo, `AllowedPattern` e leitura do parâmetro) e 1 pergunta (quem cria o parâmetro).
+**Context**: CONSTRUCTION - U2 domain-base, NFR Design Step 9 e Infrastructure Design Steps 1 a 4.
+---
+## Infrastructure Design - U2 domain-base - Answer and Artifacts
+**Timestamp**: 2026-12-10T17:27:32Z
+**User Input**: "Resposta C"
+**AI Response**: Resposta gravada no plano: Q1 = C (o `IngestionStack` da U4 cria o parâmetro `closing-offset-days`, e a U5 e a U6 o recebem por propriedade). Gerados em `aidlc-docs/construction/domain-base/infrastructure-design/`: `infrastructure-design.md` (contrato do parâmetro em `infra/lib/parameters.ts`, criação e leitura por stack, troca do valor com `put-parameter` e `cdk deploy --force` nos três stacks, riscos, tabelas e migration) e `deployment-architecture.md`. Atualizados `shared-infrastructure.md` (tabelas da U2, parâmetro, dependência `Ingestion <- Closing`, aviso de remoção) e `logical-components.md` da U2 (LC-30). Checklist do plano marcado.
+**Context**: CONSTRUCTION - U2 domain-base, Infrastructure Design, Steps 5 a 7.
+---
+## Infrastructure Design - U2 domain-base - Approval Prompt
+**Timestamp**: 2026-12-10T17:27:32Z
+**AI Prompt**: "Infrastructure Design Complete - domain-base. REVIEW REQUIRED: artefatos em `aidlc-docs/construction/domain-base/infrastructure-design/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (Code Generation da U2)."
+**Context**: CONSTRUCTION - U2 domain-base, Infrastructure Design, Step 8 (gate de aprovação).
+---
+## Infrastructure Design - U2 domain-base - Approval
+**Timestamp**: 2026-12-10T17:28:36Z
+**User Input**: "Aprovado"
+**Status**: Approved
+**AI Response**: Infrastructure Design da U2 aprovado. Iniciado o Code Generation da U2, Parte 1 (planejamento). Lidos `code-generation.md` das regras, o plano da U1 como referência de formato e o código existente da U1 (`vitest.shared.ts`, `eslint.config.js`, `shared/errors`, `shared/db`, `drizzle.config.ts`, `turbo.json`, `infra/lib/lambda-entries.ts`, geradores).
+**Context**: CONSTRUCTION - U2 domain-base, Infrastructure Design Step 9 e Code Generation Steps 1 a 4.
+---
+## Code Generation - U2 domain-base - Plan Created and Approval Prompt
+**Timestamp**: 2026-12-10T17:28:36Z
+**AI Response**: Criado `construction/plans/domain-base-code-generation-plan.md`: contexto da unidade, 13 premissas, componentes cobertos, propriedades por arquivo, 19 passos com checkboxes e rastreabilidade de US-4.2 #1 a #5. Premissas que mudam contrato ou desenho: `CustomerQueryService` passa a depender de `CustomerReadRepository` (premissa 4), datas convertidas ao meio-dia do fuso do processo e suíte rodada com `TZ=UTC` e `TZ=America/Sao_Paulo` (premissa 5), teste das regras de fronteira pela API do ESLint (premissa 12).
+**AI Prompt**: "Plano de Code Generation da U2 pronto em `aidlc-docs/construction/plans/domain-base-code-generation-plan.md`. Aprova o plano para iniciar a geração?"
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation Steps 5 a 7 (gate de aprovação do plano).
+---
+## Code Generation - U2 domain-base - Plan Approval
+**Timestamp**: 2026-12-10T17:35:00Z
+**User Input**: "Pode continuar"
+**Status**: Approved
+**AI Response**: Plano de Code Generation da U2 aprovado com as 13 premissas. Iniciada a Parte 2 (geração), a partir do Passo 1.
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation Steps 8 e 9.
+---
+## Code Generation - U2 domain-base - Generation Complete
+**Timestamp**: 2026-12-10T17:57:49Z
+**AI Response**: Passos 1 a 19 do plano concluídos e marcados, e US-4.2 #1 a #5 marcados como implementados. 73 arquivos criados e 17 alterados: `shared` (valores, erros, cursor, relógio, ids, `Logger` em três camadas), `cycles`, `customers` (serviço, consulta, persistência do Drizzle), esquema e primeira migration (`0000_customers_and_cards.sql`), dublês e geradores em `@engine/domain/testing`, testes de integração com Testcontainers, regras de fronteira no ESLint, cobertura por pasta, `infra/lib/parameters.ts` e fixture de carga do bundle com o `Logger`. Dependências: `date-fns` 4.4.0, `date-fns-tz` 3.2.0, `uuid` 14.0.3, `pino` 10.4.0, `zod` 4.6.7, `pg` 8.23.1, `@testcontainers/postgresql` 12.2.2; `allowBuilds` de `cpu-features`, `protobufjs` e `ssh2` em `false`. Verificação: install, audit (5 `moderate` em dependências de desenvolvimento), typecheck, lint (sem erros), format:check e `test:coverage --force` passam com `TZ=UTC` e `TZ=America/Sao_Paulo` (`packages/domain` com 266 testes e 99,12% de linhas, `src/cycles` com 100% de linhas e ramos; `infra` com 45 testes); `pnpm test:integration` passa com 14 testes no PostgreSQL 17. Ajustes do desenho na seção 4 do `code-summary.md`; `domain-entities.md` ganhou os ajustes 10 e 11. Documentação em `aidlc-docs/construction/domain-base/code/` (`code-summary.md`, `versions.md`). Nenhum commit feito. Arquivos `*Zone.Identifier` não foram tocados.
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation, Steps 10 a 14.
+---
+## Code Generation - U2 domain-base - Approval Prompt
+**Timestamp**: 2026-12-10T17:57:49Z
+**AI Prompt**: "Code Generation Complete - domain-base. REVIEW REQUIRED: código na raiz do repositório e documentação em `aidlc-docs/construction/domain-base/code/`. WHAT'S NEXT: Request Changes, ou Continue to Next Stage (U3 `ledger-core`)."
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation, Step 15 (gate de aprovação).
+---
+## Code Generation - U2 domain-base - Commits
+**Timestamp**: 2026-12-10T18:05:00Z
+**User Input**: "Faça os commits dessa fase"
+**AI Response**: Nove commits locais em `main`, sobre `82f68ab`, sem push: Functional Design da U2; NFR Requirements, NFR Design e Infrastructure Design da U2 (com `shared-infrastructure.md`); dependências e ferramental de teste (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json`, configurações do Vitest, `README.md`); `shared` (valores, erros, cursor, relógio, ids, `Logger`, geradores); `customers` (domínio, persistência, esquema, migration, dublês, contrato e integração); `cycles` (com a API pública do pacote); regras de fronteira do ESLint com o teste; contrato do parâmetro no `infra` e fixture do bundle; registros do Code Generation (plano, resumos, estado e este log). O pedido não é tratado como aprovação do Code Generation da U2, que segue aguardando. Os arquivos `*Zone.Identifier` ficaram fora dos commits.
+**Context**: CONSTRUCTION - U2 domain-base, Code Generation, gate de aprovação ainda aberto.
+---
