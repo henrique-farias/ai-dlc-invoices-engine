@@ -33,15 +33,16 @@ Os pacotes exportam o código-fonte (`src/index.ts`). Não há etapa de build da
 
 O Turborepo executa cada tarefa em todos os pacotes, na ordem de dependência, e guarda o resultado em cache.
 
-| Comando              | O que faz                                                                     |
-| -------------------- | ----------------------------------------------------------------------------- |
-| `pnpm typecheck`     | `tsc --noEmit` em modo `strict`                                               |
-| `pnpm lint`          | ESLint (`strict-type-checked` e `eslint-plugin-security`)                     |
-| `pnpm format:check`  | Prettier em modo verificação. `pnpm format` corrige                           |
-| `pnpm test`          | Vitest                                                                        |
-| `pnpm test:coverage` | Vitest com cobertura (mínimo de 80% de linhas em `packages/domain` e `infra`) |
-| `pnpm run audit`     | `pnpm audit --audit-level high` (falha em `high` e `critical`)                |
-| `pnpm synth`         | `cdk synth` para `dev` e `prod`                                               |
+| Comando                 | O que faz                                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm typecheck`        | `tsc --noEmit` em modo `strict`                                                                                                       |
+| `pnpm lint`             | ESLint (`strict-type-checked` e `eslint-plugin-security`)                                                                             |
+| `pnpm format:check`     | Prettier em modo verificação. `pnpm format` corrige                                                                                   |
+| `pnpm test`             | Vitest                                                                                                                                |
+| `pnpm test:coverage`    | Vitest com cobertura (mínimo de 80% de linhas em `packages/domain` e `infra`, 100% de linhas e ramos em `packages/domain/src/cycles`) |
+| `pnpm test:integration` | Testes de integração com PostgreSQL 17 no Testcontainers. Exige Docker em execução. Fora do `pnpm test` e do CI                       |
+| `pnpm run audit`        | `pnpm audit --audit-level high` (falha em `high` e `critical`)                                                                        |
+| `pnpm synth`            | `cdk synth` para `dev` e `prod`                                                                                                       |
 
 Use `pnpm run audit`, e não `pnpm audit`, para passar pelo script do repositório.
 
@@ -58,7 +59,8 @@ O CI usa `--force` no `test:coverage`.
 ### Testes
 
 - Exemplos em `*.test.ts` e propriedades em `*.property.test.ts`, na pasta do código.
-- Testes de integração em `*.integration.test.ts` ficam fora do `pnpm test` e rodam em Build and Test.
+- Testes de integração em `*.integration.test.ts` ficam fora do `pnpm test`. Rodam com `pnpm test:integration`, que sobe um PostgreSQL 17 no Docker e aplica as migrations de `packages/domain/drizzle/`. A primeira execução baixa a imagem `postgres:17-alpine`.
+- Dublês e geradores de teste ficam em `@engine/domain/testing`. O ESLint proíbe importá-los fora de arquivos de teste.
 - Toda propriedade roda 100 vezes com semente aleatória. Na falha, o fast-check imprime a semente e o caminho do contraexemplo.
 
 Para reproduzir a falha de uma propriedade, passe a semente impressa:

@@ -17,6 +17,7 @@
     "format:check:root": "prettier --check \"*.{ts,js,json,yaml,yml,md}\" .github",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
+    "test:integration": "turbo run test:integration",
     "synth": "turbo run synth",
     "audit": "turbo run deps:audit",
     "deps:audit": "pnpm audit --audit-level high",

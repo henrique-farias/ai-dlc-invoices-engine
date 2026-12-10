@@ -31,6 +31,12 @@
       "env": ["FC_SEED", "AWS_XRAY_CONTEXT_MISSING"],
       "outputs": ["coverage/**"]
     },
+    "test:integration": {
+      "cache": false,
+      "dependsOn": ["^typecheck"],
+      "env": ["FC_SEED"],
+      "passThroughEnv": ["DOCKER_*", "TESTCONTAINERS_*", "HOME"]
+    },
     "synth": {
       "cache": false,
       "env": ["CDK_DEFAULT_ACCOUNT"],

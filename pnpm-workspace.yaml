@@ -2,5 +2,11 @@ packages:
   - packages/*
   - apps/*
   - infra
+# Scripts de instalação liberados (pnpm 12 bloqueia por padrão).
+# cpu-features, protobufjs e ssh2 vêm do Testcontainers (dockerode). As compilações nativas são
+# opcionais (aceleração e Docker por SSH), e o Docker local funciona sem elas.
 allowBuilds:
+  cpu-features: false
   esbuild: true
+  protobufjs: false
+  ssh2: false

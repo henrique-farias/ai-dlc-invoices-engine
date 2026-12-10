@@ -20,6 +20,11 @@ export interface PackageTestOptions {
   coverageInclude?: string[];
   /** Arquivos fora da medição (geradores de teste, composition roots, fixtures). */
   coverageExclude?: string[];
+  /**
+   * Limites por padrão de arquivo, além do limite global (LC-27). Exemplo: 100% de linhas e de
+   * ramos em `src/cycles/**` (NFR-DMB-15).
+   */
+  coverageThresholdsByGlob?: Record<string, { lines?: number; branches?: number }>;
 }
 
 export function definePackageConfig(options: PackageTestOptions = {}): ViteUserConfig {
@@ -35,7 +40,9 @@ export function definePackageConfig(options: PackageTestOptions = {}): ViteUserC
         reporter: ['text', 'json-summary'],
         include: options.coverageInclude ?? ['src/**/*.ts'],
         exclude: ['**/*.test.ts', '**/index.ts', ...(options.coverageExclude ?? [])],
-        ...(threshold === undefined ? {} : { thresholds: { lines: threshold } }),
+        ...(threshold === undefined
+          ? {}
+          : { thresholds: { lines: threshold, ...options.coverageThresholdsByGlob } }),
       },
     },
   });
